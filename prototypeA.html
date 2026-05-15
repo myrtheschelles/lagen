@@ -44,6 +44,42 @@ body {
 }
 .back:hover { opacity: 1; }
 
+.home-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: .9;
+  z-index: 20;
+  font-size: 22px;
+  transition: .2s;
+}
+.home-btn:hover { opacity: 1; }
+
+.breadcrumb {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  font-size: 14px;
+  letter-spacing: .05em;
+  z-index: 20;
+  opacity: .9;
+  transition: .2s;
+}
+.breadcrumb:hover { opacity: 1; }
+
 /* FOTO */
 .photo-wrap {
   width: 100%;
@@ -197,7 +233,9 @@ h1 {
 
 <body>
 
-<div class="back" onclick="window.location.href='index.html'">◀</div>
+<div class="home-btn" onclick="window.location.href='index.html'">🏠︎</div>
+<div id="breadcrumb" class="breadcrumb"></div>
+
 
 <div class="page">
 
@@ -212,9 +250,8 @@ h1 {
   </div>
 
   <!-- KENMERKEN -->
-  <button class="toggle-btn scroll-animate" onclick="toggle('kenmerkenBlock', this)">
-  <span>Kenmerken</span>
-  <span class="arrow">▼</span>
+  <button id="btnKenmerken" class="toggle-btn scroll-animate" onclick="openLayer('kenmerkenBlock', 1)">
+  <span>Kenmerken</span><span class="arrow">▼</span>
 </button>
 
   <div id="kenmerkenBlock" class="block hidden scroll-animate">
@@ -223,9 +260,8 @@ h1 {
   </div>
 
   <!-- LEEFWERELD -->
-  <button class="toggle-btn scroll-animate" onclick="toggle('voorkomenBlock', this)">
-  <span>Leefwereld</span>
-  <span class="arrow">▼</span>
+  <button id="btnVoorkomen" class="toggle-btn scroll-animate hidden" onclick="openLayer('voorkomenBlock', 2)">
+  <span>Leefwereld</span><span class="arrow">▼</span>
 </button>
 
 
@@ -235,9 +271,8 @@ h1 {
   </div>
 
   <!-- LEVENSSTIJL -->
-  <button class="toggle-btn scroll-animate" onclick="toggle('levensstijlBlock', this)">
-  <span>Levensstijl</span>
-  <span class="arrow">▼</span>
+  <button id="btnLevensstijl" class="toggle-btn scroll-animate hidden" onclick="openLayer('levensstijlBlock', 3)">
+  <span>Levensstijl</span><span class="arrow">▼</span>
 </button>
 
 
@@ -247,9 +282,9 @@ h1 {
   </div>
 
   <!-- SOORTEN -->
-  <button class="toggle-btn scroll-animate" onclick="toggle('soortenBlock', this)">
-  <span>Soorten</span>
-  <span class="arrow">▼</span>
+  
+<button id="btnSoorten" class="toggle-btn scroll-animate hidden" onclick="openLayer('soortenBlock', 4)">
+  <span>Soorten</span><span class="arrow">▼</span>
 </button>
 
 
@@ -415,11 +450,41 @@ const data = {
 };
 
 /* TOGGLE LOGIC */
-function toggle(id, btn) {
+let depth = 0;
+
+function openLayer(id, level) {
   const block = document.getElementById(id);
+  const btn = event.currentTarget;
+
   block.classList.toggle("hidden");
   btn.classList.toggle("open");
+
+  if (!block.classList.contains("hidden")) {
+    depth = level;
+    updateBreadcrumb();
+    revealNext(level);
+  }
 }
+
+function revealNext(level) {
+  if (level === 1) document.getElementById("btnVoorkomen").classList.remove("hidden");
+  if (level === 2) document.getElementById("btnLevensstijl").classList.remove("hidden");
+  if (level === 3) document.getElementById("btnSoorten").classList.remove("hidden");
+}
+
+function updateBreadcrumb() {
+  const names = ["intro", "kenmerken", "leefwereld", "levensstijl", "soorten"];
+  const labels = ["Intro", "Kenmerken", "Leefwereld", "Levensstijl", "Soorten"];
+
+  let trail = ["leeuw"]; // diernaam dynamisch? kan ik ook doen
+
+  for (let i = 1; i <= depth; i++) {
+    trail.push(labels[i]);
+  }
+
+  document.getElementById("breadcrumb").innerText = trail.join(" > ");
+}
+
 
 
 /* CAROUSEL */
