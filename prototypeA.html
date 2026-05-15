@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Big Five – Progressive Disclosure</title>
+
+<style>
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #222;
+  font-family: "Helvetica Neue", sans-serif;
+  overflow-y: auto;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 120px 24px 80px; /* ← hier extra ruimte bovenaan */
+  box-sizing: border-box;
+}
+
+
+/* HOME ICON (◀) */
+.back {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: .9;
+  z-index: 10;
+  transition: .2s;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 0;
+}
+.back:hover { opacity: 1; }
+
+/* FOTO */
+.photo-wrap {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  margin-bottom: 32px;
+}
+.photo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* TITEL */
+h1 {
+  font-size: 48px;
+  font-weight: 300;
+  margin: 0 0 20px 0;
+}
+.tag {
+  font-size: 14px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: 6px;
+}
+
+/* BLOKKEN */
+.block {
+  background: #f7f7f7;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 32px;
+  border: 1px solid #e5e5e5;
+}
+.block h2 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin: 0 0 10px 0;
+  opacity: .7;
+}
+.block p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+}
+.block img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* BUTTONS */
+.toggle-btn {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 400;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: .2s;
+}
+
+.toggle-btn:hover {
+  background: #f3f3f3;
+}
+
+.toggle-btn span.arrow {
+  font-size: 20px;
+  transition: transform .3s ease;
+}
+
+.toggle-btn.open span.arrow {
+  transform: rotate(180deg);
+}
+
+
+/* HIDDEN CONTENT */
+.hidden {
+  display: none;
+}
+
+/* CARROUSEL */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.carousel-window {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 12px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform .4s ease;
+}
+.carousel-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 0;
+}
+.carousel-slide img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.carousel-slide h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+.carousel-slide p {
+  margin: 0;
+  line-height: 1.6;
+}
+.carousel button {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  opacity: .5;
+  transition: .2s;
+}
+.carousel button:hover {
+  opacity: 1;
+}
+
+/* SCROLL ANIMATIONS */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="back" onclick="window.location.href='index.html'">◀</div>
+
+<div class="page">
+
+
+  <div class="tag scroll-animate">Big Five</div>
+  <h1 id="title" class="scroll-animate"></h1>
+
+  <!-- INTRO (altijd zichtbaar) -->
+  <div class="block scroll-animate">
+    <p id="intro"></p>
+    <img id="imgIntro">
+  </div>
+
+  <!-- KENMERKEN -->
+  <button class="toggle-btn scroll-animate" onclick="toggle('kenmerkenBlock', this)">
+  <span>Kenmerken</span>
+  <span class="arrow">▼</span>
+</button>
+
+  <div id="kenmerkenBlock" class="block hidden scroll-animate">
+    <p id="kenmerken"></p>
+    <img id="imgKenmerken">
+  </div>
+
+  <!-- LEEFWERELD -->
+  <button class="toggle-btn scroll-animate" onclick="toggle('voorkomenBlock', this)">
+  <span>Leefwereld</span>
+  <span class="arrow">▼</span>
+</button>
+
+
+  <div id="voorkomenBlock" class="block hidden scroll-animate">
+    <p id="voorkomen"></p>
+    <img id="imgVoorkomen">
+  </div>
+
+  <!-- LEVENSSTIJL -->
+  <button class="toggle-btn scroll-animate" onclick="toggle('levensstijlBlock', this)">
+  <span>Levensstijl</span>
+  <span class="arrow">▼</span>
+</button>
+
+
+  <div id="levensstijlBlock" class="block hidden scroll-animate">
+    <p id="levensstijl"></p>
+    <img id="imgLevensstijl">
+  </div>
+
+  <!-- SOORTEN -->
+  <button class="toggle-btn scroll-animate" onclick="toggle('soortenBlock', this)">
+  <span>Soorten</span>
+  <span class="arrow">▼</span>
+</button>
+
+
+  <div id="soortenBlock" class="block hidden scroll-animate">
+    <div class="carousel">
+      <button onclick="prevSlide()">‹</button>
+      <div class="carousel-window">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <button onclick="nextSlide()">›</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* SAME DATA AS PROTOTYPE A — already correct in your file */
+const data = {
+  leeuw: {
+    naam: "Leeuw",
+    intro: "De leeuw is een van de bekendste roofdieren ter wereld en staat vaak symbool voor kracht en moed. In tegenstelling tot veel andere katachtigen leven leeuwen meestal in groepen, wat hen uniek maakt binnen de kattenfamilie. Vooral het mannetje valt op door zijn grote manen, die kunnen variëren van blond tot donkerbruin.",
+    kenmerken: "Leeuwen hebben een gespierd lichaam, krachtige poten en scherpe tanden die geschikt zijn voor de jacht. Een volwassen mannetje kan meer dan 250 kilogram wegen. Hun vacht is meestal zandkleurig, waardoor ze goed kunnen opgaan in droge graslanden en savannes. De manen van het mannetje beschermen de nek tijdens gevechten en maken hem groter en indrukwekkender voor rivalen. Leeuwen kunnen korte afstanden zeer snel lopen, tot ongeveer 80 kilometer per uur.",
+    voorkomen: "Leeuwen leven voornamelijk in Afrika, vooral in savannes en open graslanden ten zuiden van de Sahara. Kleine populaties komen ook nog voor in delen van India, waar de Aziatische leeuw beschermd leeft in het Gir National Park. Ze kiezen gebieden waar voldoende prooidieren aanwezig zijn en waar schaduw en water te vinden zijn.",
+    levensstijl: "Leeuwen leven in groepen die ‘troepen’ worden genoemd. Zo’n groep bestaat meestal uit meerdere vrouwtjes, hun jongen en enkele mannetjes. De vrouwtjes jagen vaak samen op zebra’s, antilopen en andere grote dieren. In het wild worden leeuwen gemiddeld 10 tot 14 jaar oud. In dierentuinen kunnen ze soms meer dan 20 jaar oud worden.",
+    soorten: [
+      {
+        naam: "Afrikaanse leeuw",
+        tekst: "De Afrikaanse leeuw is de bekendste soort en leeft in savannes en graslanden ten zuiden van de Sahara.",
+        foto: "AfricanLion.jpeg"
+      },
+      {
+        naam: "Aziatische leeuw",
+        tekst: "De Aziatische leeuw is kleiner, heeft minder opvallende manen en leeft in het Gir National Park in India.",
+        foto: "AsianLion.jpeg"
+      }
+    ],
+    imgIntro: "Lion.jpeg",
+    imgKenmerken: "Strong.jpeg",
+    imgVoorkomen: "Savanne.jpeg",
+    imgLevensstijl: "Troup.jpeg"
+  },
+
+  luipaard: {
+    naam: "Luipaard",
+    intro: "Het luipaard is een elegante en krachtige grote kat die bekendstaat om zijn gevlekte vacht. Dankzij zijn camouflage kan hij zich bijna onzichtbaar maken in hoog gras of tussen bomen. Luipaarden zijn uitstekende klimmers en zeer slimme jagers.",
+    kenmerken: "Luipaarden hebben een slank maar gespierd lichaam en een goudgele vacht met donkere rozetten. Ze hebben sterke kaken en scherpe klauwen waarmee ze hun prooi kunnen grijpen. Hun staart helpt hen om evenwicht te bewaren tijdens het klimmen. Ze kunnen prooien die zwaarder zijn dan henzelf hoog in bomen slepen om ze te beschermen tegen andere roofdieren.",
+    voorkomen: "Luipaarden leven in grote delen van Afrika en Azië. Ze passen zich goed aan verschillende leefomgevingen aan, zoals savannes, bossen, bergen en zelfs droge gebieden. Omdat ze zo flexibel zijn, behoren ze tot de meest verspreide grote katachtigen ter wereld.",
+    levensstijl: "Luipaarden leven meestal alleen en zijn vooral actief tijdens de nacht. Ze jagen op allerlei dieren, van kleine vogels tot antilopen. In het wild worden luipaarden gemiddeld 12 tot 17 jaar oud. In gevangenschap kunnen ze ouder worden dan 20 jaar.",
+    soorten: [
+      {
+        naam: "Afrikaans luipaard",
+        tekst: "De meest voorkomende ondersoort, verspreid over grote delen van Afrika.",
+        foto: "Africanleopard.jpeg"
+      },
+      {
+        naam: "Arabisch luipaard",
+        tekst: "Een zeer zeldzame ondersoort die leeft in het Arabisch schiereiland.",
+        foto: "Arabianleopard.jpeg"
+      },
+      {
+        naam: "Sneeuwluipaard",
+        tekst: "Leeft in de bergen van Centraal-Azië en is aangepast aan koude klimaten.",
+        foto: "Snowleopard.jpeg"
+      }
+    ],
+    imgIntro: "Leopard.jpeg",
+    imgKenmerken: "Kenmerkenleopard.jpeg",
+    imgVoorkomen: "Leefwereldleopard.jpeg",
+    imgLevensstijl: "Levensstijlleopard.jpeg"
+  },
+
+  buffel: {
+    naam: "Buffel",
+    intro: "De Afrikaanse buffel is een groot en sterk hoofddier dat bekendstaat om zijn krachtige hoorns en indrukwekkende groepsgedrag. Ondanks hun rustige uiterlijk kunnen buffels erg gevaarlijk zijn wanneer ze zich bedreigd voelen.",
+    kenmerken: "Buffels hebben een zwaar lichaam, korte stevige poten en een donkere huid met weinig beharing. Hun grote, gebogen hoorns vormen bij volwassen mannetjes een harde plaat op het voorhoofd. Ze kunnen meer dan 800 kilogram wegen en beschikken over veel kracht en uithoudingsvermogen.",
+    voorkomen: "Afrikaanse buffels leven in savannes, graslanden en bossen in verschillende delen van Afrika. Ze blijven vaak in de buurt van waterbronnen omdat ze dagelijks veel water nodig hebben. Ze komen meestal voor in beschermde natuurgebieden en nationale parken.",
+    levensstijl: "Buffels leven in grote kuddes die bescherming bieden tegen roofdieren zoals leeuwen. Ze eten voornamelijk gras en zijn vooral actief in de vroege ochtend en avond. In het wild worden buffels gemiddeld 15 tot 20 jaar oud.",
+    soorten: [
+      {
+        naam: "Savannebuffel",
+        tekst: "De grootste en bekendste soort, levend in open graslanden.",
+        foto: "Savannebuffalo.jpeg"
+      },
+      {
+        naam: "Bosbuffel",
+        tekst: "Kleiner en donkerder, leeft in dichtbegroeide regenwouden.",
+        foto: "Bosbuffalo.jpeg"
+      }
+    ],
+    imgIntro: "Buffalo.jpeg",
+    imgKenmerken: "Kenmerkenbuffalo.jpeg",
+    imgVoorkomen: "Leefwereldbuffalo.jpeg",
+    imgLevensstijl: "Levensstijlbuffalo.jpeg"
+  },
+
+  neushoorn: {
+    naam: "Neushoorn",
+    intro: "De neushoorn is een van de grootste landdieren ter wereld en staat bekend om zijn dikke huid en opvallende hoorn op de neus. Ondanks hun zware uiterlijk kunnen neushoorns verrassend snel rennen.",
+    kenmerken: "Neushoorns hebben een massief lichaam, korte stevige poten en een dikke grijze huid. Afhankelijk van de soort hebben ze één of twee hoorns die uit keratine bestaan, hetzelfde materiaal als menselijke nagels. Een volwassen neushoorn kan meer dan 2.000 kilogram wegen. Hun zicht is beperkt, maar hun gehoor en reukzin zijn erg goed ontwikkeld.",
+    voorkomen: "Neushoorns leven in delen van Afrika en Azië. Ze komen voor in graslanden, savannes en moerasachtige gebieden. Door stroperij en habitatverlies zijn veel soorten ernstig bedreigd geworden.",
+    levensstijl: "Neushoorns leven meestal alleen, behalve moeders met jongen. Ze brengen veel tijd door met eten, rusten en baden in modder om af te koelen en insecten weg te houden. In het wild kunnen neushoorns ongeveer 35 tot 50 jaar oud worden.",
+    soorten: [
+      {
+        naam: "Witte neushoorn",
+        tekst: "De grootste soort, met een brede bek en sociale leefwijze.",
+        foto: "Whiterhino.jpeg"
+      },
+      {
+        naam: "Zwarte neushoorn",
+        tekst: "Kleiner en agressiever, met een puntige bovenlip.",
+        foto: "Blackrhino.jpeg"
+      },
+      {
+        naam: "Indische neushoorn",
+        tekst: "Herkenbaar aan zijn pantserachtige huidplaten.",
+        foto: "Indianrhino.jpeg"
+      },
+      {
+        naam: "Javaanse neushoorn",
+        tekst: "Een van de meest bedreigde zoogdieren ter wereld.",
+        foto: "Javarhino.jpeg"
+      },
+      {
+        naam: "Sumatraanse neushoorn",
+        tekst: "De kleinste soort, met een harige huid.",
+        foto: "Samatranrhino.jpeg"
+      }
+    ],
+    imgIntro: "Rhino.jpeg",
+    imgKenmerken: "Kenmerkenrhino.jpeg",
+    imgVoorkomen: "Leefwereldrhino.jpeg",
+    imgLevensstijl: "Levensstijlrhino.jpeg"
+  },
+
+  olifant: {
+    naam: "Olifant",
+    intro: "De olifant is het grootste landdier op aarde en staat bekend om zijn intelligentie, sterke familiebanden en lange slurf. Olifanten spelen een belangrijke rol in hun ecosysteem doordat ze bomen omduwen, paden maken en zaden verspreiden.",
+    kenmerken: "Olifanten hebben een enorm lichaam, grote oren en een lange slurf die ze gebruiken om te eten, drinken en communiceren. Hun slagtanden bestaan uit ivoor en groeien hun hele leven door. Een volwassen Afrikaanse olifant kan meer dan 6.000 kilogram wegen. Ondanks hun grootte kunnen ze zich verrassend stil voortbewegen.",
+    voorkomen: "Olifanten leven in Afrika en Azië. Afrikaanse olifanten komen vooral voor in savannes en bossen, terwijl Aziatische olifanten vaker in tropische bossen leven. Ze trekken vaak grote afstanden af op zoek naar voedsel en water.",
+    levensstijl: "Olifanten leven in familiegroepen onder leiding van een ervaren vrouwtje, de matriarch. Ze communiceren via geluiden, trillingen en aanrakingen. In het wild worden olifanten gemiddeld 50 tot 70 jaar oud.",
+    soorten: [
+      {
+        naam: "Afrikaanse savanneolifant",
+        tekst: "De grootste olifantensoort, met grote oren en lange slagtanden.",
+        foto: "Savanneolifant.jpeg"
+      },
+      {
+        naam: "Afrikaanse bosolifant",
+        tekst: "Kleiner dan de savanneolifant en leeft vooral in dichtbegroeide bossen.",
+        foto: "Bosolifant.jpeg"
+      },
+      {
+        naam: "Aziatische olifant",
+        tekst: "Heeft kleinere oren en kortere slagtanden, en leeft in Aziatische tropische bossen.",
+        foto: "Asianolifant.jpeg"
+      }
+    ],
+    imgIntro: "Elephant.jpeg",
+    imgKenmerken: "Kenmerkenolifant.jpeg",
+    imgVoorkomen: "Leefwereldolifant.jpeg",
+    imgLevensstijl: "Levensstijlolifant.jpeg"
+  }
+};
+
+/* TOGGLE LOGIC */
+function toggle(id, btn) {
+  const block = document.getElementById(id);
+  block.classList.toggle("hidden");
+  btn.classList.toggle("open");
+}
+
+
+/* CAROUSEL */
+let currentSlide = 0;
+function loadCarousel(soorten) {
+  const track = document.getElementById("carouselTrack");
+  track.innerHTML = "";
+  soorten.forEach(s => {
+    const slide = document.createElement("div");
+    slide.className = "carousel-slide scroll-animate";
+    slide.innerHTML = `
+      <img src="${s.foto}">
+      <h3>${s.naam}</h3>
+      <p>${s.tekst}</p>
+    `;
+    track.appendChild(slide);
+  });
+  currentSlide = 0;
+  updateCarousel();
+}
+function updateCarousel() {
+  const track = document.getElementById("carouselTrack");
+  const width = track.parentElement.offsetWidth;
+  track.style.transform = `translateX(-${currentSlide * width}px)`;
+}
+function nextSlide() {
+  const total = document.getElementById("carouselTrack").children.length;
+  currentSlide = (currentSlide + 1) % total;
+  updateCarousel();
+}
+function prevSlide() {
+  const total = document.getElementById("carouselTrack").children.length;
+  currentSlide = (currentSlide - 1 + total) % total;
+  updateCarousel();
+}
+
+/* LOAD PAGE */
+const dierParam = new URLSearchParams(window.location.search).get("dier") || "leeuw";
+const d = data[dierParam];
+
+document.getElementById("title").innerText = d.naam;
+
+document.getElementById("intro").innerText = d.intro;
+document.getElementById("kenmerken").innerText = d.kenmerken;
+document.getElementById("voorkomen").innerText = d.voorkomen;
+document.getElementById("levensstijl").innerText = d.levensstijl;
+
+document.getElementById("imgIntro").src = d.imgIntro;
+document.getElementById("imgKenmerken").src = d.imgKenmerken;
+document.getElementById("imgVoorkomen").src = d.imgVoorkomen;
+document.getElementById("imgLevensstijl").src = d.imgLevensstijl;
+
+loadCarousel(d.soorten);
+
+/* SCROLL ANIMATIONS */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("visible");
+  });
+},{threshold:0.2});
+document.querySelectorAll('.scroll-animate').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

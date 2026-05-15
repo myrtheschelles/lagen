@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>The Big Five</title>
+<style>
+  body {
+    margin: 0;
+    background: #f3f1ed;
+    font-family: "Helvetica Neue", sans-serif;
+  }
+
+  .page {
+    min-height: 100vh;
+    padding: 60px 60px 80px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-size: 48px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 40px 0;
+    text-align: center;
+  }
+
+  /* --- RESPONSIVE GRID --- */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    justify-items: center;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 320px;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+    cursor: pointer;
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 60px rgba(0,0,0,0.28);
+  }
+
+  .image-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* BREEDER */
+    overflow: hidden;
+  }
+
+  .image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(90%);
+    display: block;
+  }
+
+  .label {
+    padding: 14px 16px 16px;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #333;
+  }
+
+  .zoom {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>The Big Five</h1>
+
+  <div class="wall">
+
+    <div class="card" id="leeuw" onclick="zoom('leeuw')">
+      <div class="image-wrap"><img src="Lion.jpeg"></div>
+      <div class="label">Leeuw</div>
+    </div>
+
+    <div class="card" id="olifant" onclick="zoom('olifant')">
+      <div class="image-wrap"><img src="Elephant.jpeg"></div>
+      <div class="label">Olifant</div>
+    </div>
+
+    <div class="card" id="neushoorn" onclick="zoom('neushoorn')">
+      <div class="image-wrap"><img src="Rhino.jpeg"></div>
+      <div class="label">Neushoorn</div>
+    </div>
+
+    <div class="card" id="luipaard" onclick="zoom('luipaard')">
+      <div class="image-wrap"><img src="Leopard.jpeg"></div>
+      <div class="label">Luipaard</div>
+    </div>
+
+    <div class="card" id="buffel" onclick="zoom('buffel')">
+      <div class="image-wrap"><img src="Buffalo.jpeg"></div>
+      <div class="label">Buffel</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function zoom(animal) {
+  const el = document.getElementById(animal);
+  el.classList.add("zoom");
+
+  setTimeout(() => {
+    window.location.href = "prototypeA.html?dier=" + animal;
+  }, 400);
+}
+</script>
+
+</body>
+</html>
